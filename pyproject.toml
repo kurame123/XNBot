@@ -1,0 +1,17 @@
+[project]
+name = "xnbot"
+version = "0.1.0"
+description = "XNBot - 虚拟角色扮演机器人"
+requires-python = ">=3.10"
+dependencies = [
+    "nonebot2[fastapi]>=2.2.0",
+    "nonebot-adapter-onebot>=2.4.0",
+    "uvicorn>=0.27.0",
+    "httpx>=0.26.0",
+    "tomli>=2.0.1; python_version < '3.11'",
+    "pydantic>=2.5.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"

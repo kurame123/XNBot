@@ -1,0 +1,128 @@
+# =========================
+# 硅基流动 / 其它 AI 服务配置
+# =========================
+[servers.siliconflow]
+base_url = "https://api.siliconflow.cn/v1"
+api_key  = "your_siliconflow_api_key"
+
+[servers.mimo]
+base_url = "https://token-plan-cn.xiaomimimo.com/v1"
+api_key  = "your_mimo_api_key"
+
+[servers.deepseek]
+base_url = "https://api.deepseek.com/v1"
+api_key  = "your_deepseek_api_key"
+timeout  = 120
+
+# 兼容旧字段（默认服务商）
+[server]
+base_url = "https://api.siliconflow.cn/v1"
+api_key  = "your_siliconflow_api_key"
+
+# =========================
+# 模型列表
+# =========================
+# 每个 [[models]] 是一个可选模型
+# name：你在项目内部使用的别名
+# provider：服务商标识（比如 "siliconflow"）
+# model：具体模型 ID（按官方文档填写）
+
+[[models]] #回复生成模型
+name     = "roleplay_main"
+provider = "deepseek"
+model    = "deepseek-v4-flash"
+fallback = "roleplay_fallback"
+[models.parameters]
+temperature = 0.5
+top_p       = 0.9
+max_tokens  = 2048
+
+[[models]] #回复生成备用模型
+name     = "roleplay_fallback"
+provider = "siliconflow"
+model    = "deepseek-ai/DeepSeek-V4-Flash"
+[models.parameters]
+temperature = 0.5
+top_p       = 0.9
+max_tokens  = 2048
+
+[[models]] # 工具模型
+name     = "tools"
+provider = "siliconflow"
+model    = "deepseek-ai/DeepSeek-V4-Flash"
+[models.parameters]
+temperature = 0.6
+top_p       = 0.9
+max_tokens  = 1024
+
+[[models]] # 嵌入模型
+name     = "embedding_bge_m3"
+provider = "siliconflow"
+model    = "Pro/BAAI/bge-m3"
+[models.parameters]
+
+[[models]] # 视觉模型（表情描述）
+name     = "vision_emoji_desc"
+provider = "siliconflow"
+model    = "Qwen/Qwen2.5-VL-32B-Instruct"
+[models.parameters]
+temperature = 0.3
+max_tokens  = 256
+
+[[models]] # 视觉模型（普通图片描述）
+name     = "vision_image_desc"
+provider = "siliconflow"
+model    = "Qwen/Qwen3-VL-32B-Instruct"
+[models.parameters]
+temperature = 0.2
+max_tokens  = 1024
+
+[[models]] # 情绪分析模型
+name     = "emotion_analyzer"
+provider = "siliconflow"
+model    = "deepseek-ai/DeepSeek-V3.2"
+[models.parameters]
+temperature = 0.2
+top_p       = 0.9
+max_tokens  = 256
+
+[[models]] # 回复切分模型
+name     = "reply_segmenter"
+provider = "deepseek"
+model    = "deepseek-v4-flash"
+[models.parameters]
+temperature = 0.3
+top_p       = 0.9
+max_tokens  = 512
+
+[[models]] # 关键词提取模型
+name     = "keyword_extractor"
+provider = "siliconflow"
+model    = "deepseek-ai/DeepSeek-V4-Flash"
+[models.parameters]
+temperature = 0.2
+top_p       = 0.9
+max_tokens  = 256
+
+# =========================
+# Agent模型
+# =========================
+
+[[models]] 
+name     = "ie_extractor"
+provider = "deepseek"
+model    = "deepseek-v4-flash"
+fallback = "ie_extractor_fallback"
+[models.parameters]
+temperature = 0.3
+top_p       = 0.9
+max_tokens  = 512
+
+[[models]]
+name     = "ie_extractor_fallback"
+provider = "siliconflow"
+model    = "deepseek-ai/DeepSeek-V3.2"
+[models.parameters]
+temperature = 0.3
+top_p       = 0.9
+max_tokens  = 512
