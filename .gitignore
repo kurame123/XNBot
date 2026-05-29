@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+ENV/
+env/
+.eggs/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# 环境配置
+.env
+
+# 数据文件
+data/logs/*
+data/memory/*
+data/*.sqlite3
+data/*.db
+data/core_state/
+data/graph_index/
+data/vector_index/
+data/emoji.db
+data/image_desc.db
+data/xn_memory.db
+!data/logs/.gitkeep
+!data/memory/.gitkeep
+
+# 表情图片目录
+emoji/
+
+# 敏感配置（含 API Key）
+config/ai_config.toml
+
+# DDNS 工具（含阿里云 AccessKey）
+tools/ddns_server.py
+tools/update_dns.py
